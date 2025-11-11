@@ -1,0 +1,43 @@
+flowchart TD
+    A[UCI Heart CSV (data/heart.csv)] --> B[Load with Pandas]
+    B --> C[Preprocess (ColumnTransformer)
+    - StandardScaler (numeric)
+    - OneHotEncoder (categorical)]
+    C --> D[Train/Test Split]
+    D --> E[DNN (TensorFlow/Keras)
+    - Dense layers
+    - BatchNorm + Dropout
+    - EarlyStopping + Checkpoint]
+    D --> F[Baseline Models (sklearn)
+    - Logistic Regression
+    - Random Forest
+    - SVC]
+    E --> G[Metrics & Plots
+    - Accuracy, ROC-AUC
+    - Confusion Matrix
+    - Training Curves]
+    F --> G
+    E --> H[Explainability]
+    H --> H1[SHAP
+    - Summary plot
+    - Force plot (HTML)]
+    H --> H2[LIME
+    - HTML explanation
+    - Top features JSON
+    - Bar chart]
+    E --> I[Artifacts (models/)
+    - heart_dnn.keras
+    - preprocessor.joblib
+    - feature_names.json]
+    I --> J[Streamlit App]
+    G --> J
+    H1 --> J
+    H2 --> J
+    J[Interactive UI
+    - Manual input form
+    - CSV upload
+    - Risk + guidance
+    - Model comparison]
+
+
+

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box { fill:#ffffff; stroke:#2c3e50; stroke-width:2; rx:10; ry:10; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size:18px; fill:#2c3e50; font-weight:bold; }
+      .text { font-family: Arial, Helvetica, sans-serif; font-size:14px; fill:#2c3e50; }
+      .arrow { stroke:#34495e; stroke-width:2; marker-end:url(#arrowhead); fill:none; }
+      .swim { fill:#f6f9ff; stroke:#e3ecf7; }
+    ]]></style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e" />
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="1160" height="660" class="swim" />
+  <text x="40" y="60" class="title">Block Diagram – Heart Disease Prediction (DNN + SHAP/LIME)</text>
+
+  <!-- Blocks -->
+  <rect class="box" x="60" y="120" width="220" height="100" />
+  <text x="80" y="150" class="title">Data Source</text>
+  <text x="80" y="175" class="text">UCI Heart CSV</text>
+  <text x="80" y="195" class="text">data/heart.csv</text>
+
+  <rect class="box" x="320" y="110" width="300" height="120" />
+  <text x="340" y="145" class="title">Preprocessing</text>
+  <text x="340" y="170" class="text">- Standardize numeric</text>
+  <text x="340" y="190" class="text">- One-hot encode categorical</text>
+
+  <rect class="box" x="660" y="90" width="460" height="160" />
+  <text x="680" y="125" class="title">Model Training (DNN)</text>
+  <text x="680" y="150" class="text">- Dense layers, BN, Dropout</text>
+  <text x="680" y="170" class="text">- EarlyStopping &amp; Checkpoint</text>
+
+  <rect class="box" x="660" y="270" width="460" height="130" />
+  <text x="680" y="305" class="title">Baseline Models</text>
+  <text x="680" y="330" class="text">Logistic Regression, Random Forest, SVC</text>
+
+  <rect class="box" x="320" y="270" width="300" height="130" />
+  <text x="340" y="305" class="title">Artifacts</text>
+  <text x="340" y="330" class="text">heart_dnn.keras, preprocessor.joblib</text>
+  <text x="340" y="350" class="text">feature_names.json</text>
+
+  <rect class="box" x="60" y="270" width="220" height="130" />
+  <text x="80" y="305" class="title">Metrics &amp; Plots</text>
+  <text x="80" y="330" class="text">Accuracy, ROC-AUC, CM</text>
+
+  <rect class="box" x="60" y="450" width="360" height="140" />
+  <text x="80" y="485" class="title">Explainability</text>
+  <text x="80" y="510" class="text">SHAP: summary, force (HTML)</text>
+  <text x="80" y="530" class="text">LIME: HTML, top features JSON, bar</text>
+
+  <rect class="box" x="460" y="460" width="340" height="120" />
+  <text x="480" y="495" class="title">Streamlit UI</text>
+  <text x="480" y="520" class="text">Manual input, CSV upload</text>
+  <text x="480" y="540" class="text">Prediction, guidance, visuals</text>
+
+  <rect class="box" x="840" y="460" width="280" height="120" />
+  <text x="860" y="495" class="title">CLI</text>
+  <text x="860" y="520" class="text">train | shap | lime | run_streamlit</text>
+
+  <!-- Arrows -->
+  <line class="arrow" x1="280" y1="170" x2="320" y2="170" />
+  <line class="arrow" x1="620" y1="170" x2="660" y2="170" />
+  <line class="arrow" x1="620" y1="330" x2="660" y2="330" />
+  <line class="arrow" x1="890" y1="250" x2="470" y2="330" />
+  <line class="arrow" x1="470" y1="330" x2="470" y2="460" />
+  <line class="arrow" x1="280" y1="330" x2="320" y2="330" />
+  <line class="arrow" x1="420" y1="520" x2="460" y2="520" />
+  <line class="arrow" x1="420" y1="520" x2="420" y2="450" />
+  <line class="arrow" x1="800" y1="520" x2="840" y2="520" />
+
+</svg>
+
+
+
